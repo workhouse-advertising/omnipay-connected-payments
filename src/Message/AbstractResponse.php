@@ -16,6 +16,9 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
     public const RESPONSE_CODES_CUSTOMER_ACTION = ["51", "54", "55", "56", "57", "61", "65", "75"];
     public const RESPONSE_CODES_FRAUD = ["07", "34", "41", "43", "59", "63"];
 
+    // Successful transaction statuses.
+    public const TRANSACTION_STATUSES_SUCCESS = ["APPROVED", "APPROVED_CAPTURED"];
+
     /**
      * Message mapping for platform response codes.
      *
@@ -114,10 +117,10 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
      * @param string $code
      * @return bool
      */
-    public function isSuccessResponseCode(string $code): bool
+    public function isSuccessResponseCode($code): bool
     {
         // TODO: Consider adding checks for partial payments too.
-        return in_array($code, self::RESPONSE_CODES_SUCCESS, true);
+        return $code && in_array($code, self::RESPONSE_CODES_SUCCESS, true);
     }
 
     /**
@@ -126,9 +129,9 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
      * @param string $code
      * @return bool
      */
-    public function isRetryResponseCode(string $code): bool
+    public function isRetryResponseCode($code): bool
     {
-        return in_array($code, self::RESPONSE_CODES_RETRY, true);
+        return $code && in_array($code, self::RESPONSE_CODES_RETRY, true);
     }
 
     /**
@@ -137,9 +140,9 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
      * @param string $code
      * @return bool
      */
-    public function isCustomerActionResponseCode(string $code): bool
+    public function isCustomerActionResponseCode($code): bool
     {
-        return in_array($code, self::RESPONSE_CODES_CUSTOMER_ACTION, true);
+        return $code && in_array($code, self::RESPONSE_CODES_CUSTOMER_ACTION, true);
     }
 
     /**
@@ -148,8 +151,20 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
      * @param string $code
      * @return bool
      */
-    public function isFraudResponseCode(string $code): bool
+    public function isFraudResponseCode($code): bool
     {
-        return in_array($code, self::RESPONSE_CODES_FRAUD, true);
+        return $code && in_array($code, self::RESPONSE_CODES_FRAUD, true);
+    }
+
+    /**
+     * Whether or not a given transaction status is considered successful.
+     *
+     * @param string $status
+     * @return bool
+     */
+    public function isSuccessTransactionStatus($status): bool
+    {
+        // TODO: Consider adding checks for partial payments too.
+        return $status && in_array($status, self::TRANSACTION_STATUSES_SUCCESS, true);
     }
 }

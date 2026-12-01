@@ -11,8 +11,9 @@ class CaptureResponse extends AbstractResponse
      */
     public function isSuccessful()
     {
-        $responseCode = $this->getResponseCode();
-        return $responseCode && $this->isSuccessResponseCode($responseCode);
+        // NOTE: Capture responses do not appear to contain any statuses so
+        //       we cannot additionally validate on those.
+        return $this->isSuccessResponseCode($this->getResponseCode());
     }
 
     /**

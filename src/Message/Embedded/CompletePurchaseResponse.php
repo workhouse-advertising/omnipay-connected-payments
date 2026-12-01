@@ -12,8 +12,10 @@ class CompletePurchaseResponse extends AbstractResponse
      */
     public function isSuccessful()
     {
-        $responseCode = $this->getResponseCode();
-        return $responseCode && $this->isSuccessResponseCode($responseCode);
+        // NOTE: CBA have requested that both the response code _and_ the
+        //       transaction status is checked to be successful.
+        return $this->isSuccessResponseCode($this->getResponseCode())
+            && $this->isSuccessTransactionStatus($this->getTransactionStatus());
     }
 
     /**
@@ -39,6 +41,16 @@ class CompletePurchaseResponse extends AbstractResponse
     public function getTransactionReference()
     {
         return $this->getTransaction()['transactionId'] ?? null;
+    }
+
+    /**
+     * Get the transaction status.
+     *
+     * @return string|null
+     */
+    public function getTransactionStatus()
+    {
+        return $this->getTransaction()['transactionStatus'] ?? null;
     }
 
     /**
