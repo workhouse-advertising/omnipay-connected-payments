@@ -3,9 +3,12 @@
 namespace Omnipay\ConnectedPayments\Message\Embedded;
 
 use Omnipay\ConnectedPayments\Message\AbstractResponse;
+use Omnipay\ConnectedPayments\Traits\HasTransactionAmounts;
 
 class CaptureResponse extends AbstractResponse
 {
+    use HasTransactionAmounts;
+
     /**
      * @inheritDoc
      */

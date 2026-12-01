@@ -4,9 +4,12 @@ namespace Omnipay\ConnectedPayments\Message\Embedded;
 
 use Omnipay\ConnectedPayments\Message\AbstractRequest;
 use Omnipay\ConnectedPayments\Message\AbstractResponse;
+use Omnipay\ConnectedPayments\Traits\HasTransactionAmounts;
 
 class CompletePurchaseResponse extends AbstractResponse
 {
+    use HasTransactionAmounts;
+
     /**
      * @inheritDoc
      */
@@ -74,13 +77,13 @@ class CompletePurchaseResponse extends AbstractResponse
     }
 
     /**
-     * Get the transaction amount in cents.
+     * Get the captured amount .
      *
-     * @return int
+     * @return float|string
      */
-    public function getTransactionAmount(): int
+    public function getTransactionCapturedAmount()
     {
-        return (int) ($this->getTransaction()['amount'] ?? 0);
+        return $this->getDecimalAmountForInteger($this->getTransactionCapturedAmountInteger());
     }
 
     /**
@@ -88,9 +91,19 @@ class CompletePurchaseResponse extends AbstractResponse
      *
      * @return int
      */
-    public function getTransactionCapturedAmount(): int
+    public function getTransactionCapturedAmountInteger(): int
     {
         return (int) ($this->getTransaction()['capturedAmount'] ?? 0);
+    }
+
+    /**
+     * Get the remaining amount to capture.
+     *
+     * @return float|string
+     */
+    public function getTransactionCapturedAmountRemaining()
+    {
+        return $this->getTransactionAmount() - $this->getTransactionCapturedAmount();
     }
 
     /**
@@ -98,9 +111,9 @@ class CompletePurchaseResponse extends AbstractResponse
      *
      * @return int
      */
-    public function getTransactionCapturedAmountRemaining(): int
+    public function getTransactionCapturedAmountRemainingInteger(): int
     {
-        return (int) ($this->getTransactionAmount() - $this->getTransactionCapturedAmount());
+        return (int) ($this->getTransactionAmountInteger() - $this->getTransactionCapturedAmountInteger());
     }
 
     /**
