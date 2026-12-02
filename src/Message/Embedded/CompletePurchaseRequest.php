@@ -2,6 +2,7 @@
 
 namespace Omnipay\ConnectedPayments\Message\Embedded;
 
+use Omnipay\Common\Exception\InvalidRequestException;
 use Omnipay\ConnectedPayments\Message\AbstractRequest;
 
 class CompletePurchaseRequest extends AbstractRequest
@@ -16,6 +17,11 @@ class CompletePurchaseRequest extends AbstractRequest
             'userName',
             'password',
         );
+
+        // Safety to ensure that a valid transaction ID is set.
+        if (!trim($this->getTransactionId() ?? '')) { // @phpstan-ignore nullCoalesce.expr
+            throw new InvalidRequestException('Invalid transaction ID specified.');
+        }
 
         return [
             'userName' => $this->getUserName(),

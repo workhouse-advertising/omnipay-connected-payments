@@ -24,6 +24,19 @@ abstract class AbstractGateway extends AbstractGatewayBase
     }
 
     /**
+     * Handle an incoming webhook notification.
+     *
+     * @param array $options
+     * @return \Omnipay\ConnectedPayments\Message\Notifications\AcceptNotificationRequest
+     */
+    public function acceptNotification(array $options = [])
+    {
+        $request = $this->createRequest(\Omnipay\ConnectedPayments\Message\Notifications\AcceptNotificationRequest::class, $options);
+        /** @var \Omnipay\ConnectedPayments\Message\Notifications\AcceptNotificationRequest $request */
+        return $request;
+    }
+
+    /**
      * Get notifications.
      *
      * @param array $options

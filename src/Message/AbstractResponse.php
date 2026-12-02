@@ -162,7 +162,7 @@ abstract class AbstractResponse extends BaseAbstractResponse implements Redirect
      * @param string $status
      * @return bool
      */
-    public function isSuccessTransactionStatus($status): bool
+    public function isSuccessTransactionStatusCode($status): bool
     {
         // TODO: Consider adding checks for partial payments too.
         return $status && in_array($status, self::TRANSACTION_STATUSES_SUCCESS, true);
